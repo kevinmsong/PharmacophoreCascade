@@ -98,9 +98,27 @@ repository.
 
 See [`reproduce/README.md`](reproduce/README.md) and
 [`reference_implementation/README.md`](reference_implementation/README.md).
-Install with `pip install -r requirements.txt` (Python 3.12.3, RDKit 2024.09.6,
-scikit-learn 1.3.2, NumPy 1.26.4, SciPy 1.11.4, pandas 2.2.3, AutoDock Vina 1.2.7,
-Meeko 0.7.1).
+`requirements.txt` does not cover the released code: it lists only `numpy`, `mdtraj`,
+`pyyaml`, and `requests`. Install it plus the packages the released scripts import:
+
+```bash
+pip install -r requirements.txt
+pip install rdkit pandas scikit-learn scipy matplotlib
+```
+
+`rdkit` is imported by `reference_implementation/stage_scoring_reference.py`; `pandas` and
+`scikit-learn` by `reproduce/reproduce_benchmarks.py`; `scipy` by
+`evidence/analyze_equivalence.py`; `matplotlib` by `evidence/figstyle.py`. The figure and
+document builders under `evidence/` additionally import `Pillow`, `PyMuPDF`, and
+`python-docx`.
+
+The versions used for the reported results are recorded in
+[`evidence/outputs/alert_disabled_revision/software_versions.json`](evidence/outputs/alert_disabled_revision/software_versions.json)
+and [`results/absolute_floor_1000/rerun_provenance.json`](results/absolute_floor_1000/rerun_provenance.json):
+Python 3.12.3, RDKit 2024.09.6, NumPy 1.26.4, pandas 2.2.3, scikit-learn 1.3.2,
+SciPy 1.11.4, Matplotlib 3.8.2, Meeko 0.7.1. AutoDock Vina 1.2.7 is recorded in
+[`evidence/outputs/docking_top10/rerun_manifest.json`](evidence/outputs/docking_top10/rerun_manifest.json).
+Of those packages, only `numpy` is constrained by `requirements.txt`.
 
 Measured times reflect concurrent workstation workloads and are not portable speedup
 estimates. A serial/parallel check on 51 prepared microstates gave byte-identical

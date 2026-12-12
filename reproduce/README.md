@@ -10,7 +10,8 @@ The revised shortlist keeps the larger of the 5% count or 1,000 molecules, cappe
 
 ## Recompute measurements from the fresh score tables
 
-Run from the project root with the environment in `requirements.txt`:
+Run from the project root. `requirements.txt` alone is not enough for these scripts; see the
+install note in the [project README](../README.md#reproduction) for the additional packages:
 
 ```bash
 python evidence/reevaluate_tied_benchmarks.py
@@ -30,9 +31,13 @@ python evidence/refresh_headline_diagnostic_figures.py
 python evidence/make_ieee_appendix_figures.py --target acs
 python evidence/make_floor_toc_graphic.py
 python evidence/check_manuscript_numbers.py --dir ACS_Omega_resubmission
-python evidence/check_reviewer_coverage.py --dir ACS_Omega_resubmission
 python evidence/check_figure_accessibility.py --dir ACS_Omega_resubmission
 ```
+
+The reviewer-coverage check, `evidence/check_reviewer_coverage.py`, is deliberately not
+released: it embeds confidential peer-review text and is held back with the manuscript
+(see [`.gitignore`](../.gitignore)), so that command cannot be run from this repository. Its
+recorded output is kept at `evidence/outputs/alert_disabled_revision/reviewer_coverage.json`.
 
 The independent reference check and its exact input paths are documented in `reference_implementation/README.md`. Its current verification exports quantify residual numerical differences rather than asserting exact identity. Stage 3 and native conformer/alignment scoring are not independently reimplemented; their fresh outputs and serial/parallel validation are provided.
 
